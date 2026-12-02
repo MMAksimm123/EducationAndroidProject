@@ -17,7 +17,7 @@ class AppDetailsRepositoryImpl @Inject constructor(
     private val dao: AppDetailsDao,
     private val mapper: AppMapper
 ) : AppDetailsRepository {
-    override suspend fun fetchAndSaveAppDetails(id: String) {
+    override suspend fun fetchAppDetails(id: String) {
         val dto = api.getAppById(id)
         val domain = mapper.mapToDomain(dto)
 
@@ -36,7 +36,6 @@ class AppDetailsRepositoryImpl @Inject constructor(
     }
 
     override suspend fun toggleWishlist(id: String) {
-        val currentEntity = dao.getAppDetails(id).first()
-        dao.updateWishlistStatus(id, !currentEntity.isInWishlist)
+        dao.toggleWishlistStatus(id)
     }
 }

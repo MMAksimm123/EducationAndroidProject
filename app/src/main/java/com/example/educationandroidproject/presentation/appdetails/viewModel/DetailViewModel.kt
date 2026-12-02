@@ -42,10 +42,14 @@ class DetailViewModel @Inject constructor(
     private fun fetchData() {
         viewModelScope.launch {
             runCatching {
-                repository.fetchAndSaveAppDetails(appId)
+                repository.fetchAppDetails(appId)
             }.onFailure { throwable ->
-                if (throwable is CancellationException) throw  throwable
-                Log.e("DetailViewModel", "Ошибка сети: ${throwable.localizedMessage}")
+                if (throwable is CancellationException) return@onFailure
+                Log.e("DetailViewModel", "Ошибка сети: ${throwable.localizedMessage}", throwable)
+
+                if (_state.value !is AppDetailsState.Content) {
+                    _state.value = AppDetailsState.Error("Не удалось загрузить данные: ${throwable.localizedMessage}")
+                }
             }
         }
     }

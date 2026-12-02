@@ -4,7 +4,7 @@ import com.example.educationandroidproject.data.AppItem
 import kotlinx.coroutines.flow.Flow
 
 interface AppDetailsRepository {
-    suspend fun fetchAndSaveAppDetails(id: String)
+    suspend fun fetchAppDetails(id: String)
 
     fun observeAppDetails(id: String): Flow<AppItem>
 

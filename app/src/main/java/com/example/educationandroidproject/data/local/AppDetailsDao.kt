@@ -10,8 +10,8 @@ interface AppDetailsDao {
     @Query("SELECT * FROM app_details WHERE id = :id")
     fun getAppDetails(id: String): Flow<AppDetailsEntity>
 
-    @Query("UPDATE app_details SET isInWishlist = :isInWishlist WHERE id = :id")
-    suspend fun updateWishlistStatus(id: String, isInWishlist: Boolean)
+    @Query("UPDATE app_details SET isInWishlist = NOT isInWishlist WHERE id = :id")
+    suspend fun toggleWishlistStatus(id: String)
 
     @Query("SELECT * FROM app_details WHERE id = :id")
     suspend fun getAppDetailsOnce(id: String): AppDetailsEntity?
