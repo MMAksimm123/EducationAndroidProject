@@ -1,6 +1,7 @@
 package com.example.educationandroidproject.presentation.appdetails
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,8 +23,16 @@ import androidx.compose.ui.unit.sp
 import com.example.educationandroidproject.R
 import com.example.educationandroidproject.presentation.theme.EducationAndroidProjectTheme
 
+internal val appScreenshotResources = listOf(
+    R.drawable.cat1,
+    R.drawable.cat2,
+    R.drawable.cat3
+)
+
 @Composable
-fun ImageScrollPanelDetailScreen() {
+fun ImageScrollPanelDetailScreen(
+    onScreenshotClick: (Int) -> Unit = {}
+) {
     val scrollState = rememberScrollState()
 
     Column(modifier = Modifier.padding(5.dp)) {
@@ -37,27 +46,20 @@ fun ImageScrollPanelDetailScreen() {
                 .horizontalScroll(scrollState),
             horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
-            Image(
-                painter = painterResource(R.drawable.cat1),
-                contentDescription = null,
-                modifier = Modifier
-                    .height(150.dp)
-                    .clip(RoundedCornerShape(10.dp))
-            )
-            Image(
-                painter = painterResource(R.drawable.cat2),
-                contentDescription = null,
-                modifier = Modifier
-                    .height(150.dp)
-                    .clip(RoundedCornerShape(10.dp))
-            )
-            Image(
-                painter = painterResource(R.drawable.cat3),
-                contentDescription = null,
-                modifier = Modifier
-                    .height(150.dp)
-                    .clip(RoundedCornerShape(10.dp))
-            )
+            appScreenshotResources.forEachIndexed { index, screenshotRes ->
+                Image(
+                    painter = painterResource(screenshotRes),
+                    contentDescription = stringResource(
+                        R.string.screenshot_counter,
+                        index + 1,
+                        appScreenshotResources.size
+                    ),
+                    modifier = Modifier
+                        .height(150.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable { onScreenshotClick(index) }
+                )
+            }
         }
     }
 }

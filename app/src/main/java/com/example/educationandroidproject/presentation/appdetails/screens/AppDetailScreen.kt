@@ -1,32 +1,24 @@
 package com.example.educationandroidproject.presentation.appdetails
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.educationandroidproject.R
 import com.example.educationandroidproject.data.AppItem
 import com.example.educationandroidproject.presentation.appdetails.viewModel.AppDetailsState
 import com.example.educationandroidproject.presentation.appdetails.viewModel.DetailViewModel
@@ -39,6 +31,7 @@ fun AppDetailScreen(
     onBackClick: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var viewerIndex by rememberSaveable { mutableStateOf(-1) }
 
     when (val currentState = state) {
         is AppDetailsState.Loading -> {
@@ -73,7 +66,9 @@ fun AppDetailScreen(
                         installState = currentState.installState,
                         onInstallClick = viewModel::onInstallClick
                     )
-                    ImageScrollPanelDetailScreen()
+                    ImageScrollPanelDetailScreen(
+                        onScreenshotClick = { index -> viewerIndex = index }
+                    )
                     DescriptionAppDetailScreen(currentState.app.description)
                     SeparetedDetailScreen()
                     AppShowcase(
@@ -81,7 +76,15 @@ fun AppDetailScreen(
                         onAppClick = onShowcaseAppClick
                     )
                 }
+            }
 
+            if (viewerIndex in appScreenshotResources.indices) {
+                ScreenshotViewer(
+                    screenshots = appScreenshotResources,
+                    currentIndex = viewerIndex,
+                    onIndexChange = { viewerIndex = it },
+                    onClose = { viewerIndex = -1 }
+                )
             }
         }
     }

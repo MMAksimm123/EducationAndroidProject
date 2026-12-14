@@ -15,3 +15,7 @@ val RuStoreBlue = Color(0xff2c71f4)
 val DarkBackground = Color(0xFF1A1C20)
 
 val LightBackground = Color(0xFFFFFFFF)
+
+val ScreenshotViewerBackground = Color(0xFF000000)
+
+val ScreenshotViewerContent = Color(0xFFFFFFFF)
